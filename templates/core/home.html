@@ -1,0 +1,1329 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SignSpeak - AI Sign Language Platform</title>
+
+    <!-- Bootstrap & Fonts -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Animate.css for smooth animations -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+
+    <style>
+      /* ===== VARIABLES ===== */
+      :root {
+        --primary: #85fd0d;
+        --primary-dark: #6bc900;
+        --primary-light: rgba(133, 253, 13, 0.1);
+        --secondary: #6366f1;
+        --accent: #f59e0b;
+        --dark: #0f172a;
+        --dark-light: #1e293b;
+        --light: #f8fafc;
+        --gray: #64748b;
+        --gray-light: #e2e8f0;
+        --gradient-primary: linear-gradient(135deg, #85fd0d 0%, #0d7afd 100%);
+        --gradient-dark: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.05);
+        --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.15);
+        --radius: 16px;
+        --radius-lg: 24px;
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* ===== BASE STYLES ===== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: var(--light);
+        color: var(--dark);
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 1.5rem;
+      }
+
+      .section-padding {
+        padding: 100px 0;
+      }
+
+      .container-narrow {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* ===== NAVBAR CORRIGÉE ===== */
+      .navbar {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 15px 0;
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+        border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+      }
+
+      .navbar-brand {
+        display: flex;
+        align-items: center;
+        text-decoration: none !important;
+      }
+
+      .navbar-brand img {
+        width: 50px;
+        height: 50px;
+        transition: var(--transition);
+      }
+
+      .brand-text {
+        font-size: 1.5rem;
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        margin-left: 10px;
+      }
+
+      .navbar-brand:hover img {
+        transform: rotate(-5deg) scale(1.1);
+      }
+
+      /* Menu items corrigés : répartir le menu sur la largeur restante */
+      .navbar-nav {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        flex: 1;
+        justify-content: space-between;
+      }
+
+      .nav-item {
+        margin: 0 2px;
+      }
+
+      .nav-link {
+        font-weight: 500;
+        color: var(--dark) !important;
+        padding: 8px 16px !important;
+        border-radius: 12px;
+        transition: var(--transition);
+        text-decoration: none !important;
+        white-space: nowrap;
+      }
+
+      .nav-link:hover {
+        background: var(--primary-light);
+        color: var(--primary-dark) !important;
+        transform: translateY(-2px);
+      }
+
+      /* Séparateur du menu */
+      .nav-divider {
+        width: 1px;
+        height: 30px;
+        background: linear-gradient(
+          to bottom,
+          transparent,
+          var(--gray-light),
+          transparent
+        );
+      }
+
+      /* Boutons dans le menu */
+      .btn-nav {
+        font-weight: 600;
+        padding: 10px 20px;
+        border-radius: 12px;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: none;
+        text-decoration: none !important;
+      }
+
+      .btn-primary {
+        background: var(--gradient-primary);
+        color: white !important;
+        box-shadow: 0 4px 15px rgba(133, 253, 13, 0.3);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(133, 253, 13, 0.4);
+      }
+
+      .btn-outline {
+        background: transparent;
+        border: 2px solid var(--primary);
+        color: var(--primary) !important;
+      }
+
+      .btn-outline:hover {
+        background: var(--primary);
+        color: white !important;
+      }
+
+      /* Bouton hamburger mobile */
+      .navbar-toggler {
+        border: none;
+        padding: 8px;
+        background: transparent;
+      }
+
+      .navbar-toggler:focus {
+        box-shadow: 0 0 0 2px var(--primary-light);
+      }
+
+      .navbar-toggler-icon {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28133, 253, 13, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        width: 24px;
+        height: 24px;
+      }
+
+      /* ===== HERO SECTION ===== */
+      .hero-section {
+        padding: 150px 0 100px;
+        background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-section::before {
+        content: "";
+        position: absolute;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(
+          circle,
+          rgba(133, 253, 13, 0.15) 0%,
+          transparent 70%
+        );
+        top: -200px;
+        right: -200px;
+      }
+
+      .hero-title {
+        font-size: 3.5rem;
+        font-weight: 800;
+        background: linear-gradient(
+          135deg,
+          var(--dark) 0%,
+          var(--primary) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 1.5rem;
+        line-height: 1.1;
+      }
+
+      .hero-subtitle {
+        font-size: 1.25rem;
+        color: var(--gray);
+        margin-bottom: 2.5rem;
+        max-width: 600px;
+      }
+
+      .hero-stats {
+        display: flex;
+        gap: 40px;
+        margin-top: 3rem;
+      }
+
+      .stat-item {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .stat-value {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--primary);
+        line-height: 1;
+      }
+
+      .stat-label {
+        font-size: 0.9rem;
+        color: var(--gray);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      /* ===== FEATURES SECTION ===== */
+      .features-section {
+        background: white;
+        position: relative;
+      }
+
+      .section-title {
+        font-size: 2.8rem;
+        text-align: center;
+        margin-bottom: 1rem;
+        position: relative;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        width: 60px;
+        height: 4px;
+        background: var(--gradient-primary);
+        bottom: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 2px;
+      }
+
+      .section-subtitle {
+        text-align: center;
+        color: var(--gray);
+        font-size: 1.1rem;
+        max-width: 700px;
+        margin: 2.5rem auto 4rem;
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+      }
+
+      .feature-card {
+        background: white;
+        border-radius: var(--radius-lg);
+        padding: 40px 30px;
+        box-shadow: var(--shadow-md);
+        transition: var(--transition);
+        border: 1px solid var(--gray-light);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .feature-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: var(--gradient-primary);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.5s ease;
+      }
+
+      .feature-card:hover::before {
+        transform: scaleX(1);
+      }
+
+      .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .feature-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 25px;
+        font-size: 1.8rem;
+        background: var(--primary-light);
+        color: var(--primary);
+        transition: var(--transition);
+      }
+
+      .feature-card:hover .feature-icon {
+        transform: scale(1.1) rotate(5deg);
+        background: var(--gradient-primary);
+        color: white;
+      }
+
+      .feature-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+      }
+
+      .feature-card p {
+        color: var(--gray);
+        margin-bottom: 20px;
+      }
+
+      .feature-highlights {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .badge {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      .bg-primary {
+        background: var(--gradient-primary) !important;
+        color: white !important;
+      }
+
+      .bg-secondary {
+        background: var(--secondary) !important;
+        color: white !important;
+      }
+
+      /* ===== HOW IT WORKS SECTION ===== */
+      .how-it-works-section {
+        background: var(--dark);
+        color: white;
+        position: relative;
+      }
+
+      .how-it-works-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 100px;
+        background: linear-gradient(to bottom, var(--light), transparent);
+        opacity: 0.05;
+      }
+
+      .step-container {
+        position: relative;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .step-line {
+        position: absolute;
+        left: 40px;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        background: var(--gradient-primary);
+      }
+
+      .step-item {
+        display: flex;
+        gap: 30px;
+        margin-bottom: 60px;
+        position: relative;
+      }
+
+      .step-number {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: var(--gradient-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        font-weight: 700;
+        color: white;
+        flex-shrink: 0;
+        z-index: 2;
+        box-shadow: 0 10px 30px rgba(133, 253, 13, 0.3);
+      }
+
+      .step-content {
+        background: var(--dark-light);
+        padding: 30px;
+        border-radius: var(--radius);
+        flex: 1;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: var(--transition);
+      }
+
+      .step-content:hover {
+        border-color: var(--primary);
+        transform: translateX(10px);
+      }
+
+      .step-content h3 {
+        color: white;
+        margin-bottom: 10px;
+        font-size: 1.5rem;
+      }
+
+      .step-content p {
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 0;
+      }
+
+      /* ===== ABOUT SECTION ===== */
+      .about-section {
+        background: white;
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 40px;
+        align-items: center;
+      }
+
+      .about-image {
+        position: relative;
+      }
+
+      .about-image img {
+        width: 100%;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .about-stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        margin-top: 40px;
+      }
+
+      .stat-card {
+        background: var(--light);
+        padding: 20px;
+        border-radius: var(--radius);
+        text-align: center;
+        border: 1px solid var(--gray-light);
+        transition: var(--transition);
+      }
+
+      .stat-card:hover {
+        border-color: var(--primary);
+        transform: translateY(-5px);
+      }
+
+      .stat-card-value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 5px;
+      }
+
+      .stat-card-label {
+        font-size: 0.9rem;
+        color: var(--gray);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      /* ===== CTA SECTION ===== */
+      .cta-section {
+        background: linear-gradient(
+          135deg,
+          var(--dark) 0%,
+          var(--dark-light) 100%
+        );
+        color: white;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cta-section::before {
+        content: "";
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(
+          circle,
+          rgba(133, 253, 13, 0.1) 0%,
+          transparent 70%
+        );
+        top: -100px;
+        right: -100px;
+      }
+
+      .cta-section::after {
+        content: "";
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(
+          circle,
+          rgba(13, 122, 253, 0.1) 0%,
+          transparent 70%
+        );
+        bottom: -100px;
+        left: -100px;
+      }
+
+      .cta-title {
+        font-size: 3rem;
+        margin-bottom: 1.5rem;
+        color: white;
+      }
+
+      .cta-subtitle {
+        font-size: 1.2rem;
+        color: rgba(255, 255, 255, 0.8);
+        max-width: 600px;
+        margin: 0 auto 3rem;
+      }
+
+      /* ===== FOOTER ===== */
+      .footer {
+        background: var(--dark);
+        color: white;
+        padding: 80px 0 40px;
+      }
+
+      .footer-logo img {
+        width: 60px;
+        margin-bottom: 20px;
+      }
+
+      .footer-title {
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+        color: white;
+      }
+
+      .footer-links {
+        list-style: none;
+        padding: 0;
+      }
+
+      .footer-links li {
+        margin-bottom: 10px;
+      }
+
+      .footer-links a {
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        transition: var(--transition);
+      }
+
+      .footer-links a:hover {
+        color: var(--primary);
+        padding-left: 5px;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .social-link {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-decoration: none;
+        transition: var(--transition);
+      }
+
+      .social-link:hover {
+        background: var(--primary);
+        transform: translateY(-3px);
+      }
+
+      .copyright {
+        text-align: center;
+        padding-top: 40px;
+        margin-top: 40px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.9rem;
+      }
+
+      /* ===== RESPONSIVE ===== */
+      @media (max-width: 992px) {
+        .hero-title {
+          font-size: 2.8rem;
+        }
+
+        .section-title {
+          font-size: 2.3rem;
+        }
+
+        .section-padding {
+          padding: 80px 0;
+        }
+
+        .hero-section {
+          padding: 130px 0 80px;
+        }
+
+        /* Menu mobile corrigé */
+        .navbar-collapse {
+          background: white;
+          padding: 20px;
+          border-radius: var(--radius);
+          box-shadow: var(--shadow-lg);
+          margin-top: 15px;
+        }
+
+        .navbar-nav {
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .nav-item {
+          margin: 5px 0;
+          width: 100%;
+        }
+
+        .nav-link {
+          display: block;
+          text-align: center;
+          padding: 12px 20px !important;
+        }
+
+        .nav-divider {
+          display: none;
+        }
+
+        .btn-nav {
+          text-align: center;
+          justify-content: center;
+          margin-top: 10px;
+        }
+      }
+
+
+      .text-center img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 300px;
+      }
+
+
+
+
+
+
+
+      @media (max-width: 768px) {
+        .hero-title {
+          font-size: 2.2rem;
+        }
+
+        .section-title {
+          font-size: 1.8rem;
+        }
+
+        .hero-stats {
+          flex-direction: column;
+          gap: 20px;
+          text-align: center;
+        }
+
+        .feature-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .step-line {
+          display: none;
+        }
+
+        .step-item {
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+        }
+
+        .step-number {
+          width: 60px;
+          height: 60px;
+          font-size: 1.5rem;
+        }
+
+        .step-content {
+          width: 100%;
+        }
+
+        .about-stats {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .hero-title {
+          font-size: 1.8rem;
+        }
+
+        .section-padding {
+          padding: 60px 0;
+        }
+
+        .container-narrow {
+          padding: 0 15px;
+        }
+
+        .feature-card {
+          padding: 30px 20px;
+        }
+
+        .cta-title {
+          font-size: 2.2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation corrigée -->
+    <nav class="navbar navbar-expand-lg">
+      <div class="container-narrow d-flex align-items-center">
+        <!-- Logo -->
+        <a class="navbar-brand" href="#home">
+          <img src="{% static 'images/logo.png' %}" alt="SignSpeak" />
+          <span class="brand-text">SignSpeak</span>
+        </a>
+
+        <!-- Bouton mobile -->
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Menu principal corrigé -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav align-items-center w-100">
+            <li class="nav-item">
+              <a class="nav-link active" href="#home">Home</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#features">Features</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#how-it-works">How It Works</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About</a>
+            </li>
+
+            <!-- Séparateur visuel -->
+            <li class="nav-item d-none d-lg-block">
+              <div class="nav-divider mx-2"></div>
+            </li>
+
+            <!-- Bouton Start Learning -->
+            <li class="nav-item">
+              <a class="btn-nav btn-primary" href="{% url 'learn' %}">
+                <i class="fas fa-graduation-cap me-1"></i>
+                Start Learning
+              </a>
+            </li>
+
+            <!-- Bouton Sign In (optionnel) -->
+            <li class="nav-item d-none d-lg-block ms-2">
+              <a class="btn-nav btn-outline" href="{% url 'login' %}">
+                <i class="fas fa-sign-in-alt me-1"></i>
+                Sign In
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Le reste du code reste inchangé depuis la Hero Section -->
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+      <div class="container-narrow">
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <h1 class="hero-title animate__animated animate__fadeInUp">
+              Because Silence Should Never Mean Disconnection
+            </h1>
+            <p
+              class="hero-subtitle animate__animated animate__fadeInUp animate__delay-1s"
+            >
+              SignSpeak transforms sign language into text and voice in real
+              time, using AI to turn gestures into understanding and bring
+              people closer, beyond words and sound.
+            </p>
+            <div
+              class="d-flex flex-wrap gap-3 animate__animated animate__fadeInUp animate__delay-2s"
+            >
+              <a
+                href="{% url 'register' %}"
+                class="btn btn-primary btn-lg"
+                style="padding: 12px 28px"
+              >
+                <i class="fas fa-rocket me-2"></i>
+                Start Free Trial
+              </a>
+              <a
+                href="#features"
+                class="btn btn-outline btn-lg"
+                style="padding: 12px 28px"
+              >
+                <i class="fas fa-play-circle me-2"></i>
+                Watch Demo
+              </a>
+            </div>
+
+            <div class="hero-stats">
+              <div class="stat-item">
+                <span class="stat-value">10K+</span>
+                <span class="stat-label">Active Users</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value">99.2%</span>
+                <span class="stat-label">Accuracy</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value">50+</span>
+                <span class="stat-label">Languages</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="text-center">
+              <img
+                src="{% static 'images/signspeakimg.png' %}"
+                alt="AI Sign Language"
+                class="img-fluid animate__animated animate__fadeInRight"
+                style="max-width: 100%"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section section-padding">
+      <div class="container-narrow">
+        <h2 class="section-title animate__animated animate__fadeInUp">
+          Powerful Features
+        </h2>
+        <p
+          class="section-subtitle animate__animated animate__fadeInUp animate__delay-1s"
+        >
+          SignSpeak combines cutting-edge technology with intuitive design to
+          create the most comprehensive sign language platform ever built.
+        </p>
+
+        <div class="feature-grid">
+          <!-- Feature 1 -->
+          <div class="feature-card animate__animated animate__fadeInUp">
+            <div class="feature-icon">
+              <i class="fas fa-camera"></i>
+            </div>
+            <h3>Real-Time Translation</h3>
+            <p>
+              Convert sign language to text and speech instantly with our
+              proprietary AI algorithms.
+            </p>
+            <div class="feature-highlights">
+              <span class="badge bg-primary">99.2% Accuracy</span>
+              <span class="badge bg-secondary">50+ Languages</span>
+            </div>
+          </div>
+
+          <!-- Feature 2 -->
+          <div
+            class="feature-card animate__animated animate__fadeInUp animate__delay-1s"
+          >
+            <div class="feature-icon">
+              <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h3>Interactive Learning</h3>
+            <p>
+              Master sign language with structured courses, games, and
+              AI-powered feedback.
+            </p>
+            <div class="feature-highlights">
+              <span class="badge bg-primary">200+ Lessons</span>
+              <span class="badge bg-secondary">Gamified</span>
+            </div>
+          </div>
+
+          <!-- Feature 3 -->
+          <div
+            class="feature-card animate__animated animate__fadeInUp animate__delay-2s"
+          >
+            <div class="feature-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <h3>Community Platform</h3>
+            <p>
+              Connect with other learners and native signers in our interactive
+              practice rooms.
+            </p>
+            <div class="feature-highlights">
+              <span class="badge bg-primary">Live Practice</span>
+              <span class="badge bg-secondary">Expert Mods</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works-section section-padding">
+      <div class="container-narrow">
+        <h2 class="section-title animate__animated animate__fadeInUp">
+          How It Works
+        </h2>
+        <p
+          class="section-subtitle animate__animated animate__fadeInUp animate__delay-1s"
+        >
+          Our platform makes sign language communication and learning accessible
+          to everyone in four simple steps.
+        </p>
+
+        <div class="step-container">
+          <div class="step-line"></div>
+
+          <!-- Step 1 -->
+          <div class="step-item animate__animated animate__fadeInRight">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h3>Setup Your Camera</h3>
+              <p>
+                Position your webcam so your hands and upper body are visible.
+                Our AI works with any standard camera and requires no special
+                equipment.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div
+            class="step-item animate__animated animate__fadeInRight animate__delay-1s"
+          >
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h3>Start Signing</h3>
+              <p>
+                Begin signing naturally. Our AI instantly recognizes gestures
+                and converts them to text with industry-leading accuracy.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div
+            class="step-item animate__animated animate__fadeInRight animate__delay-2s"
+          >
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h3>Real-Time Translation</h3>
+              <p>
+                Watch as your signs are translated to text and speech in
+                real-time. The translated text can be read aloud or displayed.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div
+            class="step-item animate__animated animate__fadeInRight animate__delay-3s"
+          >
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <h3>Learn & Improve</h3>
+              <p>
+                Use our learning platform to improve your skills. Get AI
+                feedback, join practice sessions, and track your progress.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section section-padding">
+      <div class="container-narrow">
+        <h2 class="section-title animate__animated animate__fadeInUp">
+          About SignSpeak
+        </h2>
+        <p
+          class="section-subtitle animate__animated animate__fadeInUp animate__delay-1s"
+        >
+          We're on a mission to make communication accessible to everyone,
+          everywhere.
+        </p>
+
+        <div class="about-grid">
+          <div class="about-image animate__animated animate__fadeInLeft">
+            <img
+              src="{% static 'images/ourteam.png' %}"
+              alt="SignSpeak Team"
+            />
+          </div>
+          <div class="about-content animate__animated animate__fadeInRight">
+            <h3>Our Story</h3>
+            <p>
+              Founded in 2023 by a team of AI researchers and members of the
+              deaf community, SignSpeak was born from a simple idea: technology
+              should bridge gaps, not create them.
+            </p>
+            <p>
+              We've combined state-of-the-art computer vision with natural
+              language processing to create a platform that understands and
+              translates sign language with unprecedented accuracy.
+            </p>
+            <p>
+              Today, we serve thousands of users across 50+ countries, helping
+              break down communication barriers in education, healthcare, and
+              everyday life.
+            </p>
+
+            <div class="about-stats">
+              <div class="stat-card">
+                <div class="stat-card-value">2023</div>
+                <div class="stat-card-label">Founded</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-value">25+</div>
+                <div class="stat-card-label">Team Members</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-value">50+</div>
+                <div class="stat-card-label">Countries</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-value">10K+</div>
+                <div class="stat-card-label">Users</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section section-padding">
+      <div class="container-narrow position-relative" style="z-index: 2">
+        <h2 class="cta-title animate__animated animate__fadeInUp">
+          Ready to Transform Communication?
+        </h2>
+        <p
+          class="cta-subtitle animate__animated animate__fadeInUp animate__delay-1s"
+        >
+          Join thousands of users who are breaking down communication barriers
+          with SignSpeak. Start your free trial today—no credit card required.
+        </p>
+        <a
+          href="{% url 'register' %}"
+          class="btn btn-primary btn-lg"
+          style="padding: 15px 40px"
+        >
+          <i class="fas fa-bolt me-2"></i>
+          Get Started For Free
+        </a>
+        <div class="mt-4 animate__animated animate__fadeInUp animate__delay-3s">
+          <small style="color: rgba(255, 255, 255, 0.7)">
+            <i class="fas fa-shield-alt me-1"></i>
+            30-day free trial • No credit card required • Cancel anytime
+          </small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container-narrow">
+        <div class="row">
+          <div class="col-lg-4 mb-5 mb-lg-0">
+            <div class="footer-logo">
+              <img src="{% static 'images/logo.png' %}" alt="SignSpeak" />
+            </div>
+            <p style="color: rgba(255, 255, 255, 0.7)">
+              Breaking communication barriers with AI-powered sign language
+              translation and learning.
+            </p>
+            <div class="social-links">
+              <a href="#" class="social-link">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i class="fab fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-2 col-md-4 mb-5 mb-md-0">
+            <h4 class="footer-title">Product</h4>
+            <ul class="footer-links">
+              <li><a href="#features">Features</a></li>
+              <li><a href="#how-it-works">How It Works</a></li>
+              <li><a href="{% url 'learn' %}">Learning Platform</a></li>
+              <li><a href="#">Pricing</a></li>
+              <li><a href="#">API</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-2 col-md-4 mb-5 mb-md-0">
+            <h4 class="footer-title">Company</h4>
+            <ul class="footer-links">
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Press</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-2 col-md-4">
+            <h4 class="footer-title">Resources</h4>
+            <ul class="footer-links">
+              <li><a href="#">Documentation</a></li>
+              <li><a href="#">Help Center</a></li>
+              <li><a href="#">Community</a></li>
+              <li><a href="#">Partners</a></li>
+              <li><a href="#">Legal</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-2">
+            <h4 class="footer-title">Stay Updated</h4>
+            <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.9rem">
+              Subscribe to our newsletter for the latest updates and features.
+            </p>
+            <div class="input-group mb-3">
+              <input
+                type="email"
+                class="form-control"
+                placeholder="Your email"
+                style="
+                  background: rgba(255, 255, 255, 0.1);
+                  border: none;
+                  color: white;
+                "
+              />
+              <button class="btn btn-primary" type="button">
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="copyright">
+          <p>
+            &copy; 2023 SignSpeak. All rights reserved. | Made with ❤️ for the
+            deaf community
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Smooth scrolling
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const targetId = this.getAttribute("href");
+          if (targetId === "#") return;
+
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 80,
+              behavior: "smooth",
+            });
+          }
+        });
+      });
+
+      // Navbar scroll effect
+      window.addEventListener("scroll", function () {
+        const navbar = document.querySelector(".navbar");
+        if (window.scrollY > 100) {
+          navbar.style.boxShadow = "0 5px 20px rgba(0, 0, 0, 0.1)";
+        } else {
+          navbar.style.boxShadow = "none";
+        }
+      });
+
+      // Animation on scroll
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(
+              "animate__animated",
+              "animate__fadeInUp"
+            );
+          }
+        });
+      }, observerOptions);
+
+      // Observe elements
+      document
+        .querySelectorAll(
+          ".feature-card, .step-item, .about-content, .about-image"
+        )
+        .forEach((el) => {
+          observer.observe(el);
+        });
+    </script>
+  </body>
+</html>

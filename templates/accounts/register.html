@@ -1,0 +1,605 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - SignSpeak</title>
+    
+    <!-- Bootstrap & Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #85fd0d;
+            --primary-dark: #6bc900;
+            --primary-light: rgba(133, 253, 13, 0.1);
+            --secondary: #6366f1;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gradient-primary: linear-gradient(135deg, #85fd0d 0%, #0d7afd 100%);
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .register-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .register-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            min-height: 700px;
+        }
+        
+        /* Colonne gauche */
+        .register-left {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 3rem;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+        
+        .logo img {
+            width: 50px;
+            height: 50px;
+            background: white;
+            padding: 8px;
+            border-radius: 12px;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+        }
+        
+        .features {
+            margin-top: 2rem;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .feature i {
+            font-size: 1.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .feature-content h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .feature-content p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .testimonial {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+            border-left: 4px solid white;
+        }
+        
+        /* Colonne droite */
+        .register-right {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .form-header h1 {
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-header p {
+            color: #64748b;
+        }
+        
+        /* Formulaire */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+        
+        /* Checkbox */
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            margin-top: 0.25rem;
+        }
+        
+        .checkbox-group label {
+            font-size: 0.9rem;
+            color: #64748b;
+            line-height: 1.5;
+        }
+        
+        .checkbox-group a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .checkbox-group a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Bouton */
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            margin-bottom: 1.5rem;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(133, 253, 13, 0.3);
+        }
+        
+        /* Messages */
+        .alert {
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+        
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+        
+        /* Séparateur */
+        .separator {
+            text-align: center;
+            margin: 1.5rem 0;
+            color: #64748b;
+            position: relative;
+        }
+        
+        .separator::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #e2e8f0;
+        }
+        
+        .separator span {
+            background: white;
+            padding: 0 1rem;
+        }
+        
+        /* Liens */
+        .links {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #64748b;
+        }
+        
+        .links a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .links a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Password strength */
+        .password-strength {
+            height: 4px;
+            background: #e2e8f0;
+            border-radius: 2px;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+        
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .register-card {
+                grid-template-columns: 1fr;
+            }
+            
+            .register-left {
+                display: none;
+            }
+            
+            .register-right {
+                padding: 2rem;
+            }
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .register-card {
+            animation: fadeIn 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="register-card">
+            <!-- Colonne gauche -->
+            <div class="register-left">
+                <div>
+                    <div class="logo">
+                        <img src="{% static 'images/logo.png' %}" alt="SignSpeak">
+                        <div class="logo-text">SignSpeak</div>
+                    </div>
+                    
+                    <h2>Join the Sign Language Revolution</h2>
+                    <p style="opacity: 0.9; margin-top: 0.5rem;">
+                        Start your free 30-day trial and discover how AI can transform your communication.
+                    </p>
+                    
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-bolt"></i>
+                            <div class="feature-content">
+                                <h3>AI-Powered Learning</h3>
+                                <p>Real-time feedback on your sign language</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature">
+                            <i class="fas fa-graduation-cap"></i>
+                            <div class="feature-content">
+                                <h3>Structured Courses</h3>
+                                <p>200+ lessons from beginner to advanced</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature">
+                            <i class="fas fa-chart-line"></i>
+                            <div class="feature-content">
+                                <h3>Progress Tracking</h3>
+                                <p>Monitor your improvement with analytics</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial">
+                        <p>"Within 3 months of using SignSpeak, I could have full conversations with my deaf students. The progress tracking kept me motivated!"</p>
+                        <p style="margin-top: 0.5rem; font-weight: 600;">- Marcus T., Special Education Teacher</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <p style="font-size: 0.9rem; opacity: 0.9;">
+                        <i class="fas fa-shield-alt"></i>
+                        Your data is protected with bank-level security
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Colonne droite : Formulaire -->
+            <div class="register-right">
+                <div class="form-header">
+                    <h1>Start Your Free Trial</h1>
+                    <p>No credit card required • 30 days free</p>
+                </div>
+                
+                {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {% if message.tags == 'success' %}
+                        <i class="fas fa-check-circle"></i>
+                        {% else %}
+                        <i class="fas fa-exclamation-circle"></i>
+                        {% endif %}
+                        {{ message }}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    {% if form.errors %}
+                    <div class="alert alert-error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Please correct the errors below
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Nom d'utilisateur -->
+                    <div class="form-group">
+                        <label for="username">
+                            <i class="fas fa-user"></i>
+                            Username
+                        </label>
+                        <input type="text" name="username" id="username" class="form-input" required 
+                               placeholder="Choose a unique username">
+                    </div>
+                    
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label for="email">
+                            <i class="fas fa-envelope"></i>
+                            Email Address
+                        </label>
+                        <input type="email" name="email" id="email" class="form-input" required 
+                               placeholder="your@email.com">
+                    </div>
+                    
+                    <!-- Mot de passe -->
+                    <div class="form-group">
+                        <label for="password1">
+                            <i class="fas fa-lock"></i>
+                            Password
+                        </label>
+                        <input type="password" name="password1" id="password1" class="form-input" required 
+                               placeholder="Create a strong password">
+                        <div class="password-strength">
+                            <div class="strength-fill" id="strengthFill"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Confirmation -->
+                    <div class="form-group">
+                        <label for="password2">
+                            <i class="fas fa-lock"></i>
+                            Confirm Password
+                        </label>
+                        <input type="password" name="password2" id="password2" class="form-input" required 
+                               placeholder="Confirm your password">
+                    </div>
+                    
+                    <!-- Conditions -->
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <label for="terms">
+                            I agree to the <a href="#">Terms of Service</a> 
+                            and <a href="#">Privacy Policy</a>
+                        </label>
+                    </div>
+                    
+                    <!-- Newsletter -->
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="newsletter" name="newsletter" checked>
+                        <label for="newsletter">
+                            Send me product updates, tips, and resources via email
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-rocket"></i>
+                        Start Free Trial
+                    </button>
+                </form>
+                
+                <div class="separator">
+                    <span>or</span>
+                </div>
+                
+                <button class="btn-submit" style="background: #4285f4; margin-bottom: 1rem;">
+                    <i class="fab fa-google"></i>
+                    Sign up with Google
+                </button>
+                
+                <div class="links">
+                    <p>Already have an account? 
+                        <a href="{% url 'login' %}">Sign in here</a>
+                    </p>
+                    <p style="margin-top: 0.5rem;">
+                        <a href="{% url 'home' %}">
+                            <i class="fas fa-arrow-left"></i>
+                            Back to homepage
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Validation du mot de passe en temps réel
+        document.addEventListener('DOMContentLoaded', function() {
+            const password1 = document.getElementById('password1');
+            const password2 = document.getElementById('password2');
+            const strengthFill = document.getElementById('strengthFill');
+            
+            // Afficher/masquer le mot de passe
+            [password1, password2].forEach(input => {
+                const toggleBtn = document.createElement('button');
+                toggleBtn.type = 'button';
+                toggleBtn.innerHTML = '<i class="fas fa-eye"></i>';
+                toggleBtn.style.cssText = `
+                    position: absolute;
+                    right: 12px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    background: none;
+                    border: none;
+                    color: #64748b;
+                    cursor: pointer;
+                    padding: 5px;
+                `;
+                
+                const parent = input.parentElement;
+                parent.style.position = 'relative';
+                parent.appendChild(toggleBtn);
+                
+                toggleBtn.addEventListener('click', function() {
+                    const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+                    input.setAttribute('type', type);
+                    this.innerHTML = type === 'password' ? 
+                        '<i class="fas fa-eye"></i>' : 
+                        '<i class="fas fa-eye-slash"></i>';
+                });
+            });
+            
+            // Force du mot de passe
+            if (password1 && strengthFill) {
+                password1.addEventListener('input', function() {
+                    const password = this.value;
+                    let strength = 0;
+                    
+                    // Longueur
+                    if (password.length >= 8) strength += 25;
+                    if (password.length >= 12) strength += 15;
+                    
+                    // Complexité
+                    if (/[A-Z]/.test(password)) strength += 20;
+                    if (/[a-z]/.test(password)) strength += 20;
+                    if (/[0-9]/.test(password)) strength += 20;
+                    if (/[^A-Za-z0-9]/.test(password)) strength += 20;
+                    
+                    strengthFill.style.width = Math.min(strength, 100) + '%';
+                    
+                    // Couleur
+                    if (strength < 40) {
+                        strengthFill.style.backgroundColor = '#ef4444';
+                    } else if (strength < 70) {
+                        strengthFill.style.backgroundColor = '#f59e0b';
+                    } else {
+                        strengthFill.style.backgroundColor = '#10b981';
+                    }
+                });
+            }
+            
+            // Vérification de correspondance
+            if (password1 && password2) {
+                function checkPasswordMatch() {
+                    if (password1.value && password2.value) {
+                        if (password1.value === password2.value) {
+                            password2.style.borderColor = '#10b981';
+                        } else {
+                            password2.style.borderColor = '#ef4444';
+                        }
+                    }
+                }
+                
+                password1.addEventListener('input', checkPasswordMatch);
+                password2.addEventListener('input', checkPasswordMatch);
+            }
+        });
+    </script>
+</body>
+</html>
